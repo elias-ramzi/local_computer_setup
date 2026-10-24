@@ -39,6 +39,11 @@ curl -fsSL https://claude.ai/install.sh | bash
 <!-- Restore memories from the private backup repo (needs gh auth login) -->
 gh repo clone elias-ramzi/claude-memory ~/claude-memory && rsync -a ~/claude-memory/projects/ ~/.claude/projects/
 
+<!-- gitleaks: secret scanner used by sync.sh before each commit (installed to ~/.local/bin, no sudo) -->
+GITLEAKS_VERSION=$(curl -fsSL https://api.github.com/repos/gitleaks/gitleaks/releases/latest | grep -m1 '"tag_name"' | cut -d'"' -f4 | sed 's/^v//') \
+	&& mkdir -p ~/.local/bin \
+	&& curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C ~/.local/bin gitleaks
+
 <!-- Auto-sync: add a SessionEnd hook to ~/.claude/settings.json running ~/claude-memory/sync.sh -->
 
 ## SSH key
