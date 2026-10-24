@@ -34,6 +34,13 @@ gh auth login
 
 curl -fsSL https://claude.ai/install.sh | bash
 
+### Claude memory
+
+<!-- Restore memories from the private backup repo (needs gh auth login) -->
+gh repo clone elias-ramzi/claude-memory ~/claude-memory && rsync -a ~/claude-memory/projects/ ~/.claude/projects/
+
+<!-- Auto-sync: add a SessionEnd hook to ~/.claude/settings.json running ~/claude-memory/sync.sh -->
+
 ## SSH key
 
 mkdir ~/.ssh
