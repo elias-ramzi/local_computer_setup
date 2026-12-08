@@ -2,7 +2,7 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="/home/elias/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -148,7 +148,7 @@ function jnb_ext(){
 }
 
 function cdd(){
-  cd ~/dev
+  cd ~/workspace
 }
 
 
@@ -196,3 +196,28 @@ function leonardo_sync {
 
   _sync leonardo $1
 }
+
+export BROWSER="/mnt/c/Program Files/Google/Chrome/Application/chrome.exe"
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/eramzi/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/eramzi/miniforge3/etc/profile.d/conda.sh" ]; then
+        . "/home/eramzi/miniforge3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/eramzi/miniforge3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+export PATH="$HOME/.local/bin:$PATH"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+[[ $- == *i* ]] && command -v cc-servers >/dev/null && cc-servers boot   # cc-servers
+command -v pc-health >/dev/null && pc-health start --quiet   # pc-health

@@ -46,6 +46,12 @@ GITLEAKS_VERSION=$(curl -fsSL https://api.github.com/repos/gitleaks/gitleaks/rel
 
 <!-- Auto-sync: add a SessionEnd hook to ~/.claude/settings.json running ~/claude-memory/sync.sh -->
 
+### Machine configuration (private)
+
+<!-- The real ssh config, Claude Code settings/CLAUDE.md/hooks, wsl.conf, .wslconfig and the inventory of tools,
+     MCP servers and repos are kept in the private claude-memory repo (machine/files, refreshed by each sync).
+     Follow claude-memory/machine/RESTORE.md after this README. -->
+
 ## SSH key
 
 mkdir ~/.ssh
@@ -91,3 +97,40 @@ bash /tmp/miniforge.sh -b -u -p ~/miniforge3
 rm -f /tmp/miniforge.sh
 
 ~/miniforge3/bin/conda init zsh
+
+## Node
+
+<!-- nvm, then node 22 (Claude Code plugins, web-latex-mcp) -->
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
+
+nvm install 22 && nvm alias default 22
+
+## Git LFS
+
+sudo apt-get install -y git-lfs && git lfs install
+
+## TeX Live (user install, no sudo)
+
+<!-- full scheme in ~/texlive/current, binaries linked into ~/.local/bin -->
+wget https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz -O /tmp/install-tl.tar.gz && mkdir -p /tmp/install-tl && tar -xzf /tmp/install-tl.tar.gz -C /tmp/install-tl --strip-components=1
+
+/tmp/install-tl/install-tl --no-interaction --texdir ~/texlive/current --texuserdir ~/.texlive
+
+ln -s ~/texlive/current/bin/x86_64-linux/* ~/.local/bin/
+
+## step-cli (certificate ssh logins, e.g. CINECA)
+
+wget https://dl.smallstep.com/cli/docs-ssh-login/latest/step-cli_amd64.deb -O /tmp/step-cli_amd64.deb && sudo dpkg -i /tmp/step-cli_amd64.deb
+
+## WSL
+
+<!-- Windows side, %USERPROFILE%\.wslconfig: more memory and swap for WSL, give cached memory back to Windows -->
+<!--
+[wsl2]
+memory=18GB
+swap=8GB
+[experimental]
+autoMemoryReclaim=dropCache
+-->
+
+<!-- Then `wsl --shutdown` from Windows. Network settings (/etc/wsl.conf) depend on the employer's VPN: see the private notes. -->
